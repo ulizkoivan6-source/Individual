@@ -5,10 +5,7 @@
 long long digit_sum(long long value) {
     value = std::llabs(value);
     long long result = 0;
-    do {
-        result += value % 10;
-        value /= 10;
-    } while (value != 0);
+    do { result += value % 10; value /= 10; } while (value != 0);
     return result;
 }
 
@@ -31,10 +28,9 @@ long long sum_after_first_even(const std::vector<long long>& values) {
 }
 
 int main() {
-    int n;
-    std::cin >> n;
+    int n; std::cin >> n;
     std::vector<long long> values(n);
     for (long long& value : values) std::cin >> value;
-    std::cout << "Первый номер: " << first_suitable_number(values) << '\n';
-    std::cout << "Сумма после первого чётного: " << sum_after_first_even(values) << '\n';
+    std::cout << "Первый номер: " << first_suitable_number(values) << '\\n';
+    std::cout << "Сумма после первого чётного: " << sum_after_first_even(values) << '\\n';
 }

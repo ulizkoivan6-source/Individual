@@ -9,17 +9,14 @@ double calculate(const std::vector<std::vector<double>>& matrix) {
         for (int row = 1; row <= column; ++row)
             if (matrix[row][column] < x[column]) x[column] = matrix[row][column];
     }
-
     double result = 0;
     for (int k = 0; k < n; ++k) result += x[k] * x[n - 1 - k];
     return result;
 }
 
 int main() {
-    int n;
-    std::cin >> n;
+    int n; std::cin >> n;
     std::vector<std::vector<double>> matrix(n, std::vector<double>(n));
-    for (auto& row : matrix)
-        for (double& value : row) std::cin >> value;
-    std::cout << calculate(matrix) << '\n';
+    for (auto& row : matrix) for (double& value : row) std::cin >> value;
+    std::cout << calculate(matrix) << '\\n';
 }

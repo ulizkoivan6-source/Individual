@@ -4,18 +4,13 @@
 
 bool is_armstrong(long long value) {
     if (value < 0) return false;
-    long long copy = value;
-    int digits = 0;
+    long long copy = value; int digits = 0;
     do { ++digits; copy /= 10; } while (copy != 0);
-
-    long long sum = 0;
-    copy = value;
+    long long sum = 0; copy = value;
     do {
-        long long digit = copy % 10;
-        long long power = 1;
+        long long digit = copy % 10, power = 1;
         for (int i = 0; i < digits; ++i) power *= digit;
-        sum += power;
-        copy /= 10;
+        sum += power; copy /= 10;
     } while (copy != 0);
     return sum == value;
 }
@@ -28,11 +23,9 @@ std::pair<int, int> first_armstrong(const std::vector<std::vector<long long>>& m
 }
 
 int main() {
-    int rows, columns;
-    std::cin >> rows >> columns;
+    int rows, columns; std::cin >> rows >> columns;
     std::vector<std::vector<long long>> matrix(rows, std::vector<long long>(columns));
-    for (auto& row : matrix)
-        for (long long& value : row) std::cin >> value;
+    for (auto& row : matrix) for (long long& value : row) std::cin >> value;
     const auto [row, column] = first_armstrong(matrix);
-    std::cout << row << ' ' << column << '\n';
+    std::cout << row << ' ' << column << '\\n';
 }
