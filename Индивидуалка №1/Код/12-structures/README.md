@@ -19,15 +19,3 @@
 ```
 
 Все цены отличаются от средней не более чем на 500 рублей, но товар `Сахар` исключается: в названии есть буква «а». Выводятся `Хлеб` и `Молоко`.
-
-## Проверка кодом
-
-```bash
-g++ -std=c++17 -Wall -Wextra src/main.cpp -o task12_structures
-printf '3\nХлеб\nпродукты\n100\nМолоко\nпродукты\n500\nСахар\nпродукты\n1000\n' | ./task12_structures
-
-g++ -std=c++17 -Wall -Wextra tests/test.cpp -o test_structures
-./test_structures
-```
-
-Ожидаемый результат тестов: `All structure tests passed`.
