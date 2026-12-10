@@ -21,7 +21,7 @@ int main() {
             value = value / 10;
         }
         if (sum > sr) {
-            number = i + 1;
+            number = a[i];
             break;
         }
     }
