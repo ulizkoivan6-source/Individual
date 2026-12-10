@@ -1,36 +1,50 @@
-#include <cstdlib>
 #include <iostream>
-#include <vector>
 
-long long digit_sum(long long value) {
-    value = std::llabs(value);
-    long long result = 0;
-    do { result += value % 10; value /= 10; } while (value != 0);
-    return result;
-}
-
-int first_suitable_number(const std::vector<long long>& values) {
-    if (values.empty()) return -1;
-    for (std::size_t i = 0; i < values.size(); ++i)
-        if (digit_sum(values[i]) > values[0]) return static_cast<int>(i + 1);
-    return -1;
-}
-
-long long sum_after_first_even(const std::vector<long long>& values) {
-    for (std::size_t i = 0; i < values.size(); ++i) {
-        if (values[i] % 2 == 0) {
-            long long result = 0;
-            for (std::size_t j = i + 1; j < values.size(); ++j) result += values[j];
-            return result;
-        }
-    }
-    return 0;
-}
+// а) Найти номер первого подходящего элемента массива, сумма цифр
+// у которого больше значения первого элемента массива.
+//
+// б) Найти сумму элементов массива, расположенных после первого четного элемента.
 
 int main() {
-    int n; std::cin >> n;
-    std::vector<long long> values(n);
-    for (long long& value : values) std::cin >> value;
-    std::cout << "Первый номер: " << first_suitable_number(values) << '\\n';
-    std::cout << "Сумма после первого чётного: " << sum_after_first_even(values) << '\\n';
+    int a[100];
+    int n;
+    std::cin >> n;
+
+    for (int i = 0; i < n; i++)
+        std::cin >> a[i];
+
+    int sr = a[0];
+    int number = -1;
+
+    for (int i = 0; i < n; i++) {
+        int value = a[i];
+        int sum = 0;
+
+        if (value < 0)
+            value = -value;
+
+        while (value) {
+            sum += value % 10;
+            value = value / 10;
+        }
+
+        if (sum > sr) {
+            number = i + 1;
+            break;
+        }
+    }
+
+    std::cout << number << "\n";
+
+    int sum = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (a[i] % 2 == 0) {
+            for (int j = i + 1; j < n; j++)
+                sum += a[j];
+            break;
+        }
+    }
+
+    std::cout << sum << "\n";
 }
