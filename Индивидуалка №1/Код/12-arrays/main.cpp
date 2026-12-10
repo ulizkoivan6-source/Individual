@@ -6,13 +6,13 @@
 int main() {
     int a[100];
     int n;
-    std::cin >> n;
+    if (!(std::cin >> n) || n < 1 || n > 100) return 0;
     for (int i = 0; i < n; i++)
         std::cin >> a[i];
     int sr = a[0];
     int number = -1;
     for (int i = 0; i < n; i++) {
-        int value = a[i];
+        long long value = a[i];
         int sum = 0;
         if (value < 0)
             value = -value;
@@ -21,12 +21,12 @@ int main() {
             value = value / 10;
         }
         if (sum > sr) {
-            number = a[i];
+            number = i + 1;
             break;
         }
     }
     std::cout << number << "\n";
-    int sum = 0;
+    long long sum = 0;
     for (int i = 0; i < n; i++) {
         if (a[i] % 2 == 0) {
             for (int j = i + 1; j < n; j++)

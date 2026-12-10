@@ -1,22 +1,20 @@
 #include <iostream>
-#include <vector>
-
-double calculate(const std::vector<std::vector<double>>& matrix) {
-    const int n = static_cast<int>(matrix.size());
-    std::vector<double> x(n);
-    for (int column = 0; column < n; ++column) {
-        x[column] = matrix[0][column];
-        for (int row = 1; row <= column; ++row)
-            if (matrix[row][column] < x[column]) x[column] = matrix[row][column];
+int main(){
+    int n;
+    double a[100][100], x[100], sum=0;
+    if (!(std::cin>>n) || n<1 || n>100) return 0;
+    for(int i=0;i<n;i++)
+        for(int j=0;j<n;j++)
+            std::cin>>a[i][j];
+    for(int j=0;j<n;j++){
+        x[j]=a[0][j];
+        for(int i=1;i<=j;i++){
+            if(a[i][j]<x[j])
+                x[j]=a[i][j];
+        }
     }
-    double result = 0;
-    for (int k = 0; k < n; ++k) result += x[k] * x[n - 1 - k];
-    return result;
-}
-
-int main() {
-    int n; std::cin >> n;
-    std::vector<std::vector<double>> matrix(n, std::vector<double>(n));
-    for (auto& row : matrix) for (double& value : row) std::cin >> value;
-    std::cout << calculate(matrix) << '\\n';
+    for(int i=0;i<n;i++){
+        sum+=x[i]*x[n-1-i];
+    }
+    std::cout<<sum<<"\n";
 }
