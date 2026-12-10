@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220">
-  <rect width="1000" height="220" rx="18" fill="#f7f8fa"/>
-  <text x="500" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="25" fill="#222">Формула задания 1</text>
-  <text x="500" y="105" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#111">y = ( c + Σ ( i! + d² ) ) / Π ( (j + 1) / (j + 2ʲ) )</text>
-  <text x="500" y="155" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#555">i = 1…m,  j = 1…n</text>
-  <text x="500" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#777">Сумма — в числителе, произведение — в знаменателе</text>
-</svg>

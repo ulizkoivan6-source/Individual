@@ -1,6 +1,0 @@
-# Локальные результаты сборки
-build/
-cmake-build-*/
-*.o
-task1
-task1_tests
