@@ -16,15 +16,3 @@
 Первый чётный элемент — 12.
 После него: 5+7=12.
 ```
-
-## Проверка кодом
-
-```bash
-g++ -std=c++17 -Wall -Wextra src/main.cpp -o task12_arrays
-printf '4\n3 12 5 7\n' | ./task12_arrays
-
-g++ -std=c++17 -Wall -Wextra tests/test.cpp -o test_arrays
-./test_arrays
-```
-
-Ожидаемый результат тестов: `All array tests passed`.
