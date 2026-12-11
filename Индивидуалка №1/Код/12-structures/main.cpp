@@ -23,7 +23,7 @@ int main(){
     }
     sum=sum/n;
     for(int i=0;i<n;i++){
-        if (Tovar[i].Name.find("а")==std::string::npos && Tovar[i].Name.find("А")==std::string::npos && std::fabs(Tovar[i].cost - sum)<=500){
+        if (Tovar[i].Name.find("а")==std::string::npos && std::fabs(Tovar[i].cost - sum)<=500){
             std::cout<<Tovar[i].Name<<" ";
             std::cout<<Tovar[i].Tipe<<" ";
             std::cout<<Tovar[i].cost<<"\n";
